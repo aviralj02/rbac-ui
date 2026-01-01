@@ -1,5 +1,5 @@
 import type { DocSection } from "@/lib/content/types";
-import { bullets, paragraphs } from "@/lib/content/types";
+import { bullets, paragraphs, heading } from "@/lib/content/types";
 import { code } from "@/lib/content/utils";
 
 export const philosophySections: DocSection[] = [
@@ -15,61 +15,26 @@ export const philosophySections: DocSection[] = [
         "Intuitive permission grammar like `ui:dashboard:checklist`.",
         "Nested hierarchical permissions.",
         "Negation rules like `!ui:settings`.",
-        "React bindings: `AccessProvider`, `useAccess`, `AccessGate`, `useGuard`, and more.",
-        "Backend-agnostic design."
+        "Backend-agnostic design.",
+        "Framework-agnostic core with optional framework bindings."
       ),
     ],
   },
   {
-    title: "Features",
-    blocks: [
-      bullets(
-        "Smart permission grammar.",
-        "Tree-based permission engine with `O(depth)` checks.",
-        "React integration primitives (provider, hooks, gates, and guards)."
-      ),
-    ],
-  },
-  {
-    title: "Smart Permission Grammar",
-    blocks: [
-      bullets(
-        "`ui:dashboard` grants access.",
-        "`ui:dashboard:reports` grants nested access.",
-        "`!ui:dashboard:checklist` denies a child path.",
-        "`*` can represent wildcard top-level access (if you enable it)."
-      ),
-    ],
-  },
-  {
-    title: "Tree-Based Permission Engine",
-    blocks: [
-      bullets(
-        "Permissions compile into a static permission tree.",
-        "No repeated looping over role strings.",
-        "Ultra-fast access checks with complexity proportional to depth (`O(depth)`)."
-      ),
-    ],
-  },
-  {
-    title: "React Integration",
-    blocks: [
-      bullets(
-        "`<AccessProvider />` provides context and an RBAC instance.",
-        "`useAccess()` is the low-level RBAC hook.",
-        "`useHasAccess()` is a direct boolean helper.",
-        "`useAccessList()` batch evaluates permissions.",
-        "`useGuard()` protects actions and handlers.",
-        "`<AccessGate />` conditionally renders UI.",
-        "`withAccess()` is an HOC for component-level access."
-      ),
-    ],
-  },
-  {
-    title: "@rbac-ui/react",
+    title: "The Problem We're Solving",
     blocks: [
       paragraphs(
-        "This package provides React bindings on top of the RBAC core engine and lets you control UI visibility, feature access, action execution, and component-level permissions."
+        "Frontend applications need to control what users can see and do, but traditional approaches have limitations:"
+      ),
+      bullets(
+        "Role-based checks scattered throughout code become hard to maintain.",
+        "String comparisons and role lists don't scale as features grow.",
+        "No clear way to represent hierarchical permissions (e.g., 'dashboard' but not 'dashboard:checklist').",
+        "Difficult to let non-developers manage access without code changes.",
+        "No standard way to express 'deny this specific thing' while allowing the parent."
+      ),
+      paragraphs(
+        "This framework solves UI role access by providing a tree-based permission system that's fast, explicit, and manageable."
       ),
     ],
   },
@@ -122,7 +87,7 @@ export const philosophySections: DocSection[] = [
   {
     title: "API Reference",
     blocks: [
-      paragraphs("`<AccessProvider />`"),
+      heading("`<AccessProvider />`"),
       paragraphs("Creates and provides the RBAC instance to your React app."),
       code`
         <AccessProvider roles={Array<string>}>{children}</AccessProvider>
@@ -131,24 +96,24 @@ export const philosophySections: DocSection[] = [
         "Props: `roles: Array<string>` (required).",
         "Props: `children: ReactNode` (required)."
       ),
-      paragraphs("`useAccess()`"),
+      heading("`useAccess()`"),
       paragraphs("Low-level hook that exposes the RBAC engine."),
       code`
         const { hasAccess } = useAccess();
 
         hasAccess(resource: string): boolean
       `(),
-      paragraphs("`useHasAccess(resource)`"),
+      heading("`useHasAccess(resource)`"),
       paragraphs("Optimized helper that returns a boolean directly."),
       code`const allowed = useHasAccess("ui:dashboard");`(),
-      paragraphs("`useAccessList(resources, mode)`"),
+      heading("`useAccessList(resources, mode)`"),
       paragraphs("Batch permission checker."),
       code`const allowed = useAccessList(["ui:dashboard", "ui:settings"], "all");`(),
       bullets(
         'Modes: `"any"` → at least one must pass.',
         'Modes: `"all"` → all must pass.'
       ),
-      paragraphs("`<AccessGate />`"),
+      heading("`<AccessGate />`"),
       paragraphs("Declarative UI gating component."),
       code`
         <AccessGate resource="ui:dashboard" fallback={<NoAccess />}>
@@ -165,7 +130,7 @@ export const philosophySections: DocSection[] = [
         "Props: `fallback: ReactNode` (optional).",
         "Props: `children: ReactNode`."
       ),
-      paragraphs("`withAccess(Component, resource, config?)`"),
+      heading("`withAccess(Component, resource, config?)`"),
       paragraphs("Higher Order Component for access-protected components."),
       code`
         function Dashboard(props: {}) {
@@ -188,7 +153,7 @@ export const philosophySections: DocSection[] = [
           fallback: <p>Admins only.</p>,
         });
       `(),
-      paragraphs("`useGuard(resource(s), fn, config?)`"),
+      heading("`useGuard(resource(s), fn, config?)`"),
       paragraphs("Protects functions and handlers, not just UI."),
       code`
         const guard = useGuard();
@@ -238,7 +203,13 @@ export const philosophySections: DocSection[] = [
     ],
   },
   {
+    title: "Framework Use Cases",
+    level: 1,
+    blocks: [],
+  },
+  {
     title: "Product Managers Managing Access via Dashboard",
+    level: 2,
     blocks: [
       paragraphs(
         "This is one of the most valuable real-world use cases: PMs/Ops/Support manage access in a dashboard while devs implement the permission model once and reuse it forever."
@@ -263,10 +234,69 @@ export const philosophySections: DocSection[] = [
     ],
   },
   {
-    title: "Permission Language",
+    title: "Feature Flags & Experimentation",
+    level: 2,
     blocks: [
       paragraphs(
-        "Use permission tokens as the contract between product intent (what a user can do) and implementation (what the UI shows and what the server allows)."
+        "RBAC tokens can double as feature flags, enabling product teams to control feature visibility and access without code deployments."
+      ),
+      bullets(
+        "Use permission tokens to gate new features during development and testing.",
+        "Gradually roll out features to specific user segments using permission assignments.",
+        "Run A/B tests by granting different permission sets to different user groups.",
+        "Quickly disable features by revoking permissions without code changes."
+      ),
+    ],
+  },
+  {
+    title: "Framework Features",
+    level: 1,
+    blocks: [],
+  },
+  {
+    title: "Smart Permission Grammar",
+    level: 2,
+    blocks: [
+      bullets(
+        "`ui:dashboard` grants access.",
+        "`ui:dashboard:reports` grants nested access.",
+        "`!ui:dashboard:checklist` denies a child path.",
+        "`*` can represent wildcard top-level access (if you enable it)."
+      ),
+    ],
+  },
+  {
+    title: "Tree-Based Permission Engine",
+    level: 2,
+    blocks: [
+      bullets(
+        "Permissions compile into a static permission tree.",
+        "No repeated looping over role strings.",
+        "Ultra-fast access checks with complexity proportional to depth (`O(depth)`)."
+      ),
+    ],
+  },
+  {
+    title: "Deny Semantics",
+    level: 2,
+    blocks: [
+      bullets(
+        "Treat deny as removal of a node and its descendants unless a more specific allow exists.",
+        "Reserve deep wildcards and broad denies for administrative bundles and audits."
+      ),
+    ],
+  },
+  {
+    title: "Framework Usage",
+    level: 1,
+    blocks: [],
+  },
+  {
+    title: "Permission Language",
+    level: 2,
+    blocks: [
+      paragraphs(
+        "Use permission tokens as the contract between product intent (what a user can see and do) and implementation (what the UI shows)."
       ),
       code`
         namespace:resource[:segment...][#action]
@@ -277,16 +307,17 @@ export const philosophySections: DocSection[] = [
         data:customer:ssn#read
       `("Token grammar"),
       bullets(
-        "Use namespaces like `ui` (visibility), `api` (server actions), and optional `data` (sensitive fields).",
+        "Use the `ui` namespace for UI visibility and feature access.",
         "Use hierarchy with intent; keep depth reasonable for clarity.",
-        "Use actions like `#read` `#create` `#update` `#delete` `#export` when useful.",
-        "Use wildcards carefully: single-level `*` and optional deep `**` (if you allow it).",
-        "Use negation for surgical pruning such as `!ui:billing:refunds`."
+        "Granting a parent permission (e.g., `ui:dashboard`) gives access to all child paths (e.g., `ui:dashboard:reports`, `ui:dashboard:analytics`) until a specific child is denied.",
+        "Use negation for surgical pruning: deny specific children while keeping parent access (e.g., `ui:dashboard` with `!ui:dashboard:checklist` grants all dashboard features except the checklist).",
+        "Use wildcards carefully: single-level `*`."
       ),
     ],
   },
   {
     title: "Naming Guidance",
+    level: 2,
     blocks: [
       bullets(
         "Prefer intent-based names such as `ui:invoice:toolbar:export` over implementation labels.",
@@ -348,6 +379,7 @@ export const philosophySections: DocSection[] = [
   },
   {
     title: "Admin / PM Dashboard Workflow",
+    level: 2,
     blocks: [
       paragraphs(
         "At runtime the system can stay simple: permissions are just strings stored in a DB, managed by a dashboard, and issued to clients as a signed EPS."
@@ -362,12 +394,13 @@ export const philosophySections: DocSection[] = [
         "Represent tokens as a catalog-driven tree (so the UI is generated, not hardcoded).",
         "Persist changes as token lists (or diffs) in the database.",
         "Mint a fresh EPS at login (and on tenant switch) and ship it to the client.",
-        "Server actions always re-check `api:*` regardless of what the UI shows (UI gates are not security)."
+        "Always validate permissions on the server; UI gates are for visibility, not security."
       ),
     ],
   },
   {
     title: "Developer Experience (Enums / Typed Tokens)",
+    level: 2,
     blocks: [
       paragraphs(
         "From a developer-experience standpoint, raw strings are risky: typos become silent access bugs. Enums/typed tokens give autocomplete, refactor safety, and eliminate a whole class of mistakes."
@@ -391,6 +424,7 @@ export const philosophySections: DocSection[] = [
   },
   {
     title: "Support BOTH (Runtime Strings + Typed Tokens)",
+    level: 2,
     blocks: [
       paragraphs(
         "The same RBAC engine can support both admin-managed strings and developer-friendly types, because at runtime everything is still a `string[]`."
@@ -484,6 +518,7 @@ export const philosophySections: DocSection[] = [
   },
   {
     title: "Catalog, Linting & Conventions",
+    level: 2,
     blocks: [
       bullets(
         "Maintain a permission catalog in both markdown and JSON for teams and tools.",
@@ -497,48 +532,7 @@ export const philosophySections: DocSection[] = [
     ],
   },
   {
-    title: "UX, Accessibility & Performance",
-    blocks: [
-      bullets(
-        "Prefer soft denial states that show context and a path forward over hard dead ends.",
-        "Group controls that always travel together behind a single interface token.",
-        "Use `allOf` when both UI and API permission are required to render an action.",
-        "Remove denied content from the accessibility tree and prevent focus.",
-        "Preserve keyboard navigation order after pruning interface sections.",
-        "Use a trie or hashed segments so checks run in time proportional to depth.",
-        "Memoize permission checks per render tree to avoid repeated string scanning."
-      ),
-    ],
-  },
-  {
-    title: "Testing & Observability",
-    blocks: [
-      bullets(
-        "Unit test precedence: specific vs wildcard, deny over allow, and deep paths.",
-        "Snapshot test menus/navigation generated from tokens to catch regressions.",
-        "Test tenant switching by diffing EPS before and after the switch.",
-        "Add negative tests to verify hidden elements never fetch privileged data.",
-        "Provide an inspector that shows candidate token, best allow, best deny, and final decision.",
-        "Log administrative changes to roles/tokens with actor, timestamp, and diff for audits."
-      ),
-    ],
-  },
-  {
-    title: "Migration & Anti-Patterns",
-    blocks: [
-      bullets(
-        "Plan migration by mapping current checks to explicit tokens with clear intent.",
-        "Enforce server-side `api:*` permissions first, then ship EPS, then gate the UI.",
-        "Start with page-level tokens, then refine to sections, then controls.",
-        "Avoid relying on role string comparisons inside UI components.",
-        "Avoid shipping raw role lists to the client for inference.",
-        "Avoid using feature flags as permissions and avoid using permissions as feature flags.",
-        "Avoid prefetching restricted data and hiding the container afterward."
-      ),
-    ],
-  },
-  {
-    title: "Directory Structure",
+    title: "Strategic Takeaway",
     blocks: [
       paragraphs(
         "Keep the package's public surface small and stable. In consumer apps, isolate token definitions and EPS wiring in one place so the UI only consumes `hasAccess(token)`-style checks."

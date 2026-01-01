@@ -1,5 +1,5 @@
 import type { DocSection } from "@/lib/content/types";
-import { bullets, paragraphs } from "@/lib/content/types";
+import { bullets, paragraphs, heading } from "@/lib/content/types";
 import { code } from "@/lib/content/utils";
 
 export const reactSections: DocSection[] = [
@@ -66,7 +66,7 @@ export const reactSections: DocSection[] = [
   {
     title: "API Reference",
     blocks: [
-      paragraphs("`<AccessProvider />`"),
+      heading("`<AccessProvider />`"),
       paragraphs("Creates and provides the RBAC instance to your React app."),
       code`
         <AccessProvider roles={Array<string>}>{children}</AccessProvider>
@@ -76,7 +76,7 @@ export const reactSections: DocSection[] = [
         "Props: `children: ReactNode` (required)."
       ),
 
-      paragraphs("`useAccess()`"),
+      heading("`useAccess()`"),
       paragraphs("Low-level hook that exposes the RBAC engine."),
       code`
         const { hasAccess } = useAccess();
@@ -84,13 +84,13 @@ export const reactSections: DocSection[] = [
         hasAccess(resource: string): boolean
       `(),
 
-      paragraphs("`useHasAccess(resource)`"),
+      heading("`useHasAccess(resource)`"),
       paragraphs("Optimized helper that returns a boolean directly."),
       code`
         const allowed = useHasAccess("ui:dashboard");
       `(),
 
-      paragraphs("`useAccessList(resources, mode)`"),
+      heading("`useAccessList(resources, mode)`"),
       paragraphs("Batch permission checker."),
       code`
         const allowed = useAccessList(["ui:dashboard", "ui:settings"], "all");
@@ -100,7 +100,7 @@ export const reactSections: DocSection[] = [
         'Modes: `"all"` → all must pass.'
       ),
 
-      paragraphs("`<AccessGate />`"),
+      heading("`<AccessGate />`"),
       paragraphs("Declarative UI gating component."),
       code`
         <AccessGate resource="ui:dashboard" fallback={<NoAccess />}>
@@ -118,7 +118,7 @@ export const reactSections: DocSection[] = [
         "Props: `children: ReactNode`."
       ),
 
-      paragraphs("`withAccess(Component, resource, config?)`"),
+      heading("`withAccess(Component, resource, config?)`"),
       paragraphs("Higher Order Component for access-protected components."),
       code`
         function Dashboard(props: {}) {
@@ -141,7 +141,7 @@ export const reactSections: DocSection[] = [
         });
       `(),
 
-      paragraphs("`useGuard(resource(s), fn, config?)`"),
+      heading("`useGuard(resource(s), fn, config?)`"),
       paragraphs("Protects functions and handlers, not just UI."),
       code`
         const guard = useGuard();
