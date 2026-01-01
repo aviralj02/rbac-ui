@@ -1,19 +1,12 @@
-import { getRepoUpdateInfo, formatTimeAgo } from "@/lib/github";
-import { onePagerSections } from "@/lib/content/one-pager";
+import { philosophySections } from "@/lib/content/philosophy";
 import { OnePagerRenderer } from "@/app/components/one-pager-renderer";
 import { InstallPill } from "@/app/components/install-pill";
+import { Nav } from "@/app/components/nav";
 
 export default async function Home() {
-  const info = await getRepoUpdateInfo("SanyamPunia", "eps-guide").catch(
-    () => null
-  );
-
-  const lastUpdated = info?.pushed_at
-    ? formatTimeAgo(info.pushed_at)
-    : "unknown";
-
   return (
     <main className="relative flex flex-col min-h-screen mx-auto max-w-4xl px-6 pt-28 bg-background text-foreground">
+      <Nav />
       <div className="fixed inset-0 z-0 pointer-events-none opacity-30">
         <div
           className="absolute inset-0"
@@ -27,7 +20,7 @@ export default async function Home() {
         />
       </div>
 
-      <div className="fixed top-0 left-0 right-0 z-10 px-6 pt-20 md:pt-24">
+      <div className="fixed top-14 left-0 right-0 z-10 px-6 pt-6 md:pt-8">
         <div className="mx-auto max-w-4xl md:px-8">
           <div className="flex flex-col items-center text-center">
             <div className="inline-flex flex-col items-center px-4 md:px-6 py-3 border border-dashed border-sky-300/60 bg-sky-400/10">
@@ -54,7 +47,7 @@ export default async function Home() {
       <div className="relative z-20 mt-64 md:mt-80">
         <div className="relative mx-auto max-w-4xl border border-zinc-100 bg-white shadow-xl py-6 px-4 md:p-8">
           <div className="one-pager">
-            <OnePagerRenderer sections={onePagerSections} />
+            <OnePagerRenderer sections={philosophySections} />
           </div>
 
           <div className="mt-16 py-8 border-t border-border">

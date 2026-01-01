@@ -86,7 +86,7 @@ export function OnePagerRenderer({ sections }: { sections: DocSection[] }) {
                 className="group relative inline-block"
                 aria-label={`Link to ${section.title}`}
               >
-                <span className="absolute -left-4 top-0 text-muted-foreground opacity-0 group-hover:opacity-100">
+                <span className="absolute -left-4 top-0 text-muted-foreground opacity-0 group-hover:opacity-100 select-none">
                   #
                 </span>
                 <span className="underline-offset-4 decoration-black/20 hover:underline font-medium">
@@ -134,7 +134,7 @@ export function OnePagerRenderer({ sections }: { sections: DocSection[] }) {
                   return (
                     <div key={blockIdx} className="space-y-2">
                       {block.title ? (
-                        <p className="m-0 text-xs text-muted-foreground">
+                        <p className="m-0 text-xs text-muted-foreground mb-1">
                           {block.title}
                         </p>
                       ) : null}

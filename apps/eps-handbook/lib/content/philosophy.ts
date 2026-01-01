@@ -1,7 +1,8 @@
 import type { DocSection } from "@/lib/content/types";
-import { bullets, codeBlock, paragraphs } from "@/lib/content/types";
+import { bullets, paragraphs } from "@/lib/content/types";
+import { code } from "@/lib/content/utils";
 
-export const onePagerSections: DocSection[] = [
+export const philosophySections: DocSection[] = [
   {
     title: "rbac-ui",
     blocks: [
@@ -75,53 +76,47 @@ export const onePagerSections: DocSection[] = [
   {
     title: "Installation",
     blocks: [
-      codeBlock(
-        [
-          "npm install @rbac-ui/react",
-          "# or",
-          "yarn add @rbac-ui/react",
-          "# or",
-          "pnpm add @rbac-ui/react",
-        ].join("\n")
-      ),
+      code`
+        npm install @rbac-ui/react
+        # or
+        yarn add @rbac-ui/react
+        # or
+        pnpm add @rbac-ui/react
+      `(),
     ],
   },
   {
     title: "Quick Start",
     blocks: [
       paragraphs("1) Wrap your app with `<AccessProvider />`:"),
-      codeBlock(
-        [
-          'import { AccessProvider } from "@rbac-ui/react";',
-          "",
-          'const roles = ["ui:dashboard", "!ui:dashboard:checklist", "ui:settings"];',
-          "",
-          "export function App() {",
-          "  return (",
-          "    <AccessProvider roles={roles}>",
-          "      <YourApp />",
-          "    </AccessProvider>",
-          "  );",
-          "}",
-        ].join("\n")
-      ),
+      code`
+        import { AccessProvider } from "@rbac-ui/react";
+
+        const roles = ["ui:dashboard", "!ui:dashboard:checklist", "ui:settings"];
+
+        export function App() {
+          return (
+            <AccessProvider roles={roles}>
+              <YourApp />
+            </AccessProvider>
+          );
+        }
+      `(),
       paragraphs("2) Use permissions anywhere:"),
-      codeBlock(
-        [
-          'import { useAccess } from "@rbac-ui/react";',
-          "",
-          "const Dashboard = () => {",
-          "  const { hasAccess } = useAccess();",
-          "",
-          "  return (",
-          "    <>",
-          '      {hasAccess("ui:dashboard") && <DashboardUI />}',
-          '      {hasAccess("ui:dashboard:checklist") && <Checklist />}',
-          "    </>",
-          "  );",
-          "};",
-        ].join("\n")
-      ),
+      code`
+        import { useAccess } from "@rbac-ui/react";
+
+        const Dashboard = () => {
+          const { hasAccess } = useAccess();
+
+          return (
+            <>
+              {hasAccess("ui:dashboard") && <DashboardUI />}
+              {hasAccess("ui:dashboard:checklist") && <Checklist />}
+            </>
+          );
+        };
+      `(),
     ],
   },
   {
@@ -129,51 +124,41 @@ export const onePagerSections: DocSection[] = [
     blocks: [
       paragraphs("`<AccessProvider />`"),
       paragraphs("Creates and provides the RBAC instance to your React app."),
-      codeBlock(
-        [
-          "<AccessProvider roles={Array<string>}>{children}</AccessProvider>",
-        ].join("\n")
-      ),
+      code`
+        <AccessProvider roles={Array<string>}>{children}</AccessProvider>
+      `(),
       bullets(
         "Props: `roles: Array<string>` (required).",
         "Props: `children: ReactNode` (required)."
       ),
       paragraphs("`useAccess()`"),
       paragraphs("Low-level hook that exposes the RBAC engine."),
-      codeBlock(
-        [
-          "const { hasAccess } = useAccess();",
-          "",
-          "hasAccess(resource: string): boolean",
-        ].join("\n")
-      ),
+      code`
+        const { hasAccess } = useAccess();
+
+        hasAccess(resource: string): boolean
+      `(),
       paragraphs("`useHasAccess(resource)`"),
       paragraphs("Optimized helper that returns a boolean directly."),
-      codeBlock(['const allowed = useHasAccess("ui:dashboard");'].join("\n")),
+      code`const allowed = useHasAccess("ui:dashboard");`(),
       paragraphs("`useAccessList(resources, mode)`"),
       paragraphs("Batch permission checker."),
-      codeBlock(
-        [
-          'const allowed = useAccessList(["ui:dashboard", "ui:settings"], "all");',
-        ].join("\n")
-      ),
+      code`const allowed = useAccessList(["ui:dashboard", "ui:settings"], "all");`(),
       bullets(
         'Modes: `"any"` → at least one must pass.',
         'Modes: `"all"` → all must pass.'
       ),
       paragraphs("`<AccessGate />`"),
       paragraphs("Declarative UI gating component."),
-      codeBlock(
-        [
-          '<AccessGate resource="ui:dashboard" fallback={<NoAccess />}>',
-          "  <Dashboard />",
-          "</AccessGate>",
-          "",
-          '<AccessGate resource={["post:edit", "post:delete"]} mode="any">',
-          "  <ActionButtons />",
-          "</AccessGate>",
-        ].join("\n")
-      ),
+      code`
+        <AccessGate resource="ui:dashboard" fallback={<NoAccess />}>
+          <Dashboard />
+        </AccessGate>
+
+        <AccessGate resource={["post:edit", "post:delete"]} mode="any">
+          <ActionButtons />
+        </AccessGate>
+      `(),
       bullets(
         "Props: `resource: string | Array<string>`.",
         'Props: `mode: "any" | "all"` (required when `resource` is an array).',
@@ -182,41 +167,37 @@ export const onePagerSections: DocSection[] = [
       ),
       paragraphs("`withAccess(Component, resource, config?)`"),
       paragraphs("Higher Order Component for access-protected components."),
-      codeBlock(
-        [
-          "function Dashboard(props: {}) {",
-          "  return <div>Dashboard</div>;",
-          "}",
-          "",
-          'export default withAccess(Dashboard, "ui:dashboard:view");',
-          "",
-          "// With custom fallback",
-          'export const ProtectedDashboard = withAccess(Dashboard, "ui:dashboard:view", {',
-          "  fallback: <p>You do not have access to the dashboard.</p>,",
-          "});",
-          "",
-          "function AdminPanel() {",
-          "  return <div>Admin Panel</div>;",
-          "}",
-          "",
-          'export default withAccess(AdminPanel, ["ui:admin:view", "ui:admin:edit"], {',
-          '  mode: "all",',
-          "  fallback: <p>Admins only.</p>,",
-          "});",
-        ].join("\n")
-      ),
+      code`
+        function Dashboard(props: {}) {
+          return <div>Dashboard</div>;
+        }
+
+        export default withAccess(Dashboard, "ui:dashboard:view");
+
+        // With custom fallback
+        export const ProtectedDashboard = withAccess(Dashboard, "ui:dashboard:view", {
+          fallback: <p>You do not have access to the dashboard.</p>,
+        });
+
+        function AdminPanel() {
+          return <div>Admin Panel</div>;
+        }
+
+        export default withAccess(AdminPanel, ["ui:admin:view", "ui:admin:edit"], {
+          mode: "all",
+          fallback: <p>Admins only.</p>,
+        });
+      `(),
       paragraphs("`useGuard(resource(s), fn, config?)`"),
       paragraphs("Protects functions and handlers, not just UI."),
-      codeBlock(
-        [
-          "const guard = useGuard();",
-          "",
-          'const deleteUser = guard("user:delete", async (id) => api.deleteUser(id), {',
-          '  onAllow: () => console.log("Allowed"),',
-          '  onDeny: () => toast.error("Not allowed"),',
-          "});",
-        ].join("\n")
-      ),
+      code`
+        const guard = useGuard();
+
+        const deleteUser = guard("user:delete", async (id) => api.deleteUser(id), {
+          onAllow: () => console.log("Allowed"),
+          onDeny: () => toast.error("Not allowed"),
+        });
+      `(),
       bullets(
         "Parameters: `resource: string | Array<string>` (permissions required).",
         "Parameters: `fn: (...args: any[]) => any` (function to protect).",
@@ -232,14 +213,12 @@ export const onePagerSections: DocSection[] = [
     blocks: [
       bullets("Always validate permissions on the backend too."),
       paragraphs("Use enums/constants in your frontend:"),
-      codeBlock(
-        [
-          "export const PERMS = {",
-          '  DASHBOARD: "ui:dashboard",',
-          '  CHECKLIST: "ui:dashboard:checklist",',
-          "};",
-        ].join("\n")
-      ),
+      code`
+        export const PERMS = {
+          DASHBOARD: "ui:dashboard",
+          CHECKLIST: "ui:dashboard:checklist",
+        };
+      `(),
       paragraphs(
         "Store roles however you want (DB, JWT, API). The framework only needs an `Array<string>`."
       ),
@@ -267,15 +246,16 @@ export const onePagerSections: DocSection[] = [
       paragraphs("Why this is powerful:"),
       bullets(
         "PMs/Ops/Support can grant access instantly, revoke features without deployments, and run experiments (feature flags via RBAC).",
-        "Developers don’t get interrupted for every access change and only implement the system once."
+        "Developers don't get interrupted for every access change and only implement the system once."
       ),
       paragraphs(
         "Your RBAC grammar maps directly to checkboxes and toggles in an admin UI:"
       ),
-      codeBlock(
-        ["ui:dashboard", "ui:billing", "!ui:billing:refund"].join("\n"),
-        "Example tokens"
-      ),
+      code`
+        ui:dashboard
+        ui:billing
+        !ui:billing:refund
+      `("Example tokens"),
       bullets("Dashboard: on", "Billing: on", "Refund: off"),
       paragraphs(
         "This evolves naturally into RBAC as a feature management system: feature gating, audience control, gradual rollouts, permissions, and admin overrides."
@@ -288,17 +268,14 @@ export const onePagerSections: DocSection[] = [
       paragraphs(
         "Use permission tokens as the contract between product intent (what a user can do) and implementation (what the UI shows and what the server allows)."
       ),
-      codeBlock(
-        [
-          "namespace:resource[:segment...][#action]",
-          "",
-          "ui:dashboard",
-          "ui:billing:refunds",
-          "api:invoice#export",
-          "data:customer:ssn#read",
-        ].join("\n"),
-        "Token grammar"
-      ),
+      code`
+        namespace:resource[:segment...][#action]
+
+        ui:dashboard
+        ui:billing:refunds
+        api:invoice#export
+        data:customer:ssn#read
+      `("Token grammar"),
       bullets(
         "Use namespaces like `ui` (visibility), `api` (server actions), and optional `data` (sensitive fields).",
         "Use hierarchy with intent; keep depth reasonable for clarity.",
@@ -336,21 +313,18 @@ export const onePagerSections: DocSection[] = [
       paragraphs(
         "EPS is the signed, compact snapshot of permissions a subject has right now in a given context (tenant, environment, etc). The client can use it for visibility; the server must still enforce on every request."
       ),
-      codeBlock(
-        [
-          "{",
-          '  "subject": "user_123",',
-          '  "tenant": "acme",',
-          '  "perm_version": 12,',
-          '  "allows": ["ui:dashboard", "api:invoice#export"],',
-          '  "denies": ["ui:billing:refunds"],',
-          '  "issued_at": 1730000000,',
-          '  "ttl": 900,',
-          '  "sig": "..."',
-          "}",
-        ].join("\n"),
-        "Example EPS shape"
-      ),
+      code`
+        {
+          "subject": "user_123",
+          "tenant": "acme",
+          "perm_version": 12,
+          "allows": ["ui:dashboard", "api:invoice#export"],
+          "denies": ["ui:billing:refunds"],
+          "issued_at": 1730000000,
+          "ttl": 900,
+          "sig": "..."
+        }
+      `("Example EPS shape"),
       bullets(
         "Transport EPS via signed session claims or a dedicated endpoint like `/me/permissions`.",
         "Revalidate freshness using `perm_version`, ETags, and short TTL values.",
@@ -378,15 +352,12 @@ export const onePagerSections: DocSection[] = [
       paragraphs(
         "At runtime the system can stay simple: permissions are just strings stored in a DB, managed by a dashboard, and issued to clients as a signed EPS."
       ),
-      codeBlock(
-        [
-          "ui:dashboard",
-          "ui:billing",
-          "!ui:billing:refund",
-          "api:invoice#export",
-        ].join("\n"),
-        "How it looks in storage"
-      ),
+      code`
+        ui:dashboard
+        ui:billing
+        !ui:billing:refund
+        api:invoice#export
+      `("How it looks in storage"),
       bullets(
         "Represent tokens as a catalog-driven tree (so the UI is generated, not hardcoded).",
         "Persist changes as token lists (or diffs) in the database.",
@@ -401,20 +372,17 @@ export const onePagerSections: DocSection[] = [
       paragraphs(
         "From a developer-experience standpoint, raw strings are risky: typos become silent access bugs. Enums/typed tokens give autocomplete, refactor safety, and eliminate a whole class of mistakes."
       ),
-      codeBlock(
-        [
-          'hasAccess("ui:dashbord"); // typo -> silent bug',
-          "",
-          "export enum UIResources {",
-          '  Dashboard = "ui:dashboard",',
-          '  DashboardChecklist = "ui:dashboard:checklist",',
-          '  Settings = "ui:settings",',
-          "}",
-          "",
-          "hasAccess(UIResources.DashboardChecklist);",
-        ].join("\n"),
-        "Enums instead of raw strings"
-      ),
+      code`
+        hasAccess("ui:dashbord"); // typo -> silent bug
+
+        export enum UIResources {
+          Dashboard = "ui:dashboard",
+          DashboardChecklist = "ui:dashboard:checklist",
+          Settings = "ui:settings",
+        }
+
+        hasAccess(UIResources.DashboardChecklist);
+      `("Enums instead of raw strings"),
       bullets(
         "Typed tokens are best for application code and internal tools.",
         "Runtime payloads (DB/EPS) can remain strings; types are a build-time safety layer."
@@ -440,20 +408,17 @@ export const onePagerSections: DocSection[] = [
       paragraphs(
         "To prevent duplication and drift, auto-generate enums/constants from the canonical catalog. This can be sourced from your registry or from the dashboard-managed catalog."
       ),
-      codeBlock(
-        [
-          "ui:dashboard",
-          "ui:dashboard:checklist",
-          "ui:billing",
-          "",
-          "export enum Resources {",
-          '  Dashboard = "ui:dashboard",',
-          '  DashboardChecklist = "ui:dashboard:checklist",',
-          '  Billing = "ui:billing",',
-          "}",
-        ].join("\n"),
-        "Auto-generate enums from a catalog"
-      ),
+      code`
+        ui:dashboard
+        ui:dashboard:checklist
+        ui:billing
+
+        export enum Resources {
+          Dashboard = "ui:dashboard",
+          DashboardChecklist = "ui:dashboard:checklist",
+          Billing = "ui:billing",
+        }
+      `("Auto-generate enums from a catalog"),
       bullets(
         "Generate as part of CI so token changes are reviewed like code.",
         "Fail builds on unknown namespaces, malformed tokens, or catalog mismatches."
@@ -479,7 +444,7 @@ export const onePagerSections: DocSection[] = [
     blocks: [
       bullets(
         "Build menus from `ui:*` tokens and prune with denies for coherence.",
-        "Gate routes with `ui:*` tokens and show a gentle “not available” state for deep links.",
+        'Gate routes with `ui:*` tokens and show a gentle "not available" state for deep links.',
         "Buttons, tabs, and rows should each have a clear token.",
         "Keep checks close to the elements they guard (buttons, tabs, rows).",
         "Do not fetch privileged data for hidden sections; require matching `api:*`/`data:*` tokens for access.",
@@ -576,61 +541,55 @@ export const onePagerSections: DocSection[] = [
     title: "Directory Structure",
     blocks: [
       paragraphs(
-        "Keep the package’s public surface small and stable. In consumer apps, isolate token definitions and EPS wiring in one place so the UI only consumes `hasAccess(token)`-style checks."
+        "Keep the package's public surface small and stable. In consumer apps, isolate token definitions and EPS wiring in one place so the UI only consumes `hasAccess(token)`-style checks."
       ),
-      codeBlock(
-        [
-          ".",
-          "├─ app/",
-          "│  ├─ layout.tsx",
-          "│  ├─ page.tsx",
-          "│  ├─ (admin)/permissions/page.tsx",
-          "│  └─ (app)/billing/page.tsx",
-          "├─ lib/",
-          "│  ├─ permissions/",
-          "│  │  ├─ tokens.ts            # optional typed tokens/enums",
-          "│  │  └─ catalog.ts           # your canonical token catalog",
-          "│  ├─ eps/",
-          "│  │  ├─ get-eps.ts           # fetch/mint EPS (client/server)",
-          "│  │  └─ has-access.ts        # matcher helpers",
-          "│  └─ rbac/",
-          "│     ├─ provider.tsx         # React provider for EPS",
-          "│     └─ guards.tsx           # UI guard components (optional)",
-          "└─ server/",
-          "   ├─ auth/",
-          "   └─ permissions/",
-          "      ├─ mint-eps.ts          # mint/sign EPS",
-          "      └─ enforce-api.ts       # server-side enforcement",
-        ].join("\n"),
-        "Consumer integration"
-      ),
-      codeBlock(
-        [
-          ".",
-          "├─ src/",
-          "│  ├─ index.ts",
-          "│  ├─ catalog/",
-          "│  │  ├─ types.ts              # token + catalog types",
-          "│  │  ├─ validate.ts           # lint/validation for tokens",
-          "│  │  └─ generate.ts           # enum/constants generator",
-          "│  ├─ eps/",
-          "│  │  ├─ types.ts              # EPS types",
-          "│  │  ├─ sign.ts               # signing helpers",
-          "│  │  └─ verify.ts             # verification helpers",
-          "│  ├─ match/",
-          "│  │  ├─ matcher.ts            # deterministic allow/deny matcher",
-          "│  │  └─ trie.ts               # optional trie index",
-          "│  ├─ react/",
-          "│  │  ├─ provider.tsx          # EPS provider",
-          "│  │  ├─ hooks.ts              # useHasAccess(), etc.",
-          "│  │  └─ components.tsx        # <Can/>, <Gate/>, etc.",
-          "│  └─ admin/",
-          "│     ├─ tree.ts               # token tree builder for dashboards",
-          "│     └─ diff.ts               # diffs for audits/reviews",
-          "└─ README.md",
-        ].join("\n"),
-        "Package layout"
-      ),
+      code`
+        .
+        ├─ app/
+        │  ├─ layout.tsx
+        │  ├─ page.tsx
+        │  ├─ (admin)/permissions/page.tsx
+        │  └─ (app)/billing/page.tsx
+        ├─ lib/
+        │  ├─ permissions/
+        │  │  ├─ tokens.ts            # optional typed tokens/enums
+        │  │  └─ catalog.ts           # your canonical token catalog
+        │  ├─ eps/
+        │  │  ├─ get-eps.ts           # fetch/mint EPS (client/server)
+        │  │  └─ has-access.ts        # matcher helpers
+        │  └─ rbac/
+        │     ├─ provider.tsx         # React provider for EPS
+        │     └─ guards.tsx           # UI guard components (optional)
+        └─ server/
+           ├─ auth/
+           └─ permissions/
+              ├─ mint-eps.ts          # mint/sign EPS
+              └─ enforce-api.ts       # server-side enforcement
+      `("Consumer integration"),
+      code`
+        .
+        ├─ src/
+        │  ├─ index.ts
+        │  ├─ catalog/
+        │  │  ├─ types.ts              # token + catalog types
+        │  │  ├─ validate.ts           # lint/validation for tokens
+        │  │  └─ generate.ts           # enum/constants generator
+        │  ├─ eps/
+        │  │  ├─ types.ts              # EPS types
+        │  │  ├─ sign.ts               # signing helpers
+        │  │  └─ verify.ts              # verification helpers
+        │  ├─ match/
+        │  │  ├─ matcher.ts            # deterministic allow/deny matcher
+        │  │  └─ trie.ts               # optional trie index
+        │  ├─ react/
+        │  │  ├─ provider.tsx          # EPS provider
+        │  │  ├─ hooks.ts              # useHasAccess(), etc.
+        │  │  └─ components.tsx        # <Can/>, <Gate/>, etc.
+        │  └─ admin/
+        │     ├─ tree.ts               # token tree builder for dashboards
+        │     └─ diff.ts               # diffs for audits/reviews
+        └─ README.md
+      `("Package layout"),
     ],
   },
 ];
