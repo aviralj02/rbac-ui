@@ -1,5 +1,5 @@
 import type { DocSection } from "@/lib/content/types";
-import { bullets, paragraphs, heading } from "@/lib/content/types";
+import { bullets, paragraphs } from "@/lib/content/types";
 import { code } from "@/lib/content/utils";
 
 export const philosophySections: DocSection[] = [
@@ -39,153 +39,15 @@ export const philosophySections: DocSection[] = [
     ],
   },
   {
-    title: "Installation",
+    title: "Why Use This Approach",
     blocks: [
-      code`
-        npm install @rbac-ui/react
-        # or
-        yarn add @rbac-ui/react
-        # or
-        pnpm add @rbac-ui/react
-      `(),
-    ],
-  },
-  {
-    title: "Quick Start",
-    blocks: [
-      paragraphs("1) Wrap your app with `<AccessProvider />`:"),
-      code`
-        import { AccessProvider } from "@rbac-ui/react";
-
-        const roles = ["ui:dashboard", "!ui:dashboard:checklist", "ui:settings"];
-
-        export function App() {
-          return (
-            <AccessProvider roles={roles}>
-              <YourApp />
-            </AccessProvider>
-          );
-        }
-      `(),
-      paragraphs("2) Use permissions anywhere:"),
-      code`
-        import { useAccess } from "@rbac-ui/react";
-
-        const Dashboard = () => {
-          const { hasAccess } = useAccess();
-
-          return (
-            <>
-              {hasAccess("ui:dashboard") && <DashboardUI />}
-              {hasAccess("ui:dashboard:checklist") && <Checklist />}
-            </>
-          );
-        };
-      `(),
-    ],
-  },
-  {
-    title: "API Reference",
-    blocks: [
-      heading("`<AccessProvider />`"),
-      paragraphs("Creates and provides the RBAC instance to your React app."),
-      code`
-        <AccessProvider roles={Array<string>}>{children}</AccessProvider>
-      `(),
       bullets(
-        "Props: `roles: Array<string>` (required).",
-        "Props: `children: ReactNode` (required)."
-      ),
-      heading("`useAccess()`"),
-      paragraphs("Low-level hook that exposes the RBAC engine."),
-      code`
-        const { hasAccess } = useAccess();
-
-        hasAccess(resource: string): boolean
-      `(),
-      heading("`useHasAccess(resource)`"),
-      paragraphs("Optimized helper that returns a boolean directly."),
-      code`const allowed = useHasAccess("ui:dashboard");`(),
-      heading("`useAccessList(resources, mode)`"),
-      paragraphs("Batch permission checker."),
-      code`const allowed = useAccessList(["ui:dashboard", "ui:settings"], "all");`(),
-      bullets(
-        'Modes: `"any"` → at least one must pass.',
-        'Modes: `"all"` → all must pass.'
-      ),
-      heading("`<AccessGate />`"),
-      paragraphs("Declarative UI gating component."),
-      code`
-        <AccessGate resource="ui:dashboard" fallback={<NoAccess />}>
-          <Dashboard />
-        </AccessGate>
-
-        <AccessGate resource={["post:edit", "post:delete"]} mode="any">
-          <ActionButtons />
-        </AccessGate>
-      `(),
-      bullets(
-        "Props: `resource: string | Array<string>`.",
-        'Props: `mode: "any" | "all"` (required when `resource` is an array).',
-        "Props: `fallback: ReactNode` (optional).",
-        "Props: `children: ReactNode`."
-      ),
-      heading("`withAccess(Component, resource, config?)`"),
-      paragraphs("Higher Order Component for access-protected components."),
-      code`
-        function Dashboard(props: {}) {
-          return <div>Dashboard</div>;
-        }
-
-        export default withAccess(Dashboard, "ui:dashboard:view");
-
-        // With custom fallback
-        export const ProtectedDashboard = withAccess(Dashboard, "ui:dashboard:view", {
-          fallback: <p>You do not have access to the dashboard.</p>,
-        });
-
-        function AdminPanel() {
-          return <div>Admin Panel</div>;
-        }
-
-        export default withAccess(AdminPanel, ["ui:admin:view", "ui:admin:edit"], {
-          mode: "all",
-          fallback: <p>Admins only.</p>,
-        });
-      `(),
-      heading("`useGuard(resource(s), fn, config?)`"),
-      paragraphs("Protects functions and handlers, not just UI."),
-      code`
-        const guard = useGuard();
-
-        const deleteUser = guard("user:delete", async (id) => api.deleteUser(id), {
-          onAllow: () => console.log("Allowed"),
-          onDeny: () => toast.error("Not allowed"),
-        });
-      `(),
-      bullets(
-        "Parameters: `resource: string | Array<string>` (permissions required).",
-        "Parameters: `fn: (...args: any[]) => any` (function to protect).",
-        "Parameters: `config?: GuardConfig` (optional behavior configuration).",
-        'GuardConfig: `mode: "any" | "all"` (default: `"any"`).',
-        "GuardConfig: `onAllow?: () => void` (runs before fn).",
-        "GuardConfig: `onDeny?: () => void` (runs when denied)."
-      ),
-    ],
-  },
-  {
-    title: "Best Practices",
-    blocks: [
-      bullets("Always validate permissions on the backend too."),
-      paragraphs("Use enums/constants in your frontend:"),
-      code`
-        export const PERMS = {
-          DASHBOARD: "ui:dashboard",
-          CHECKLIST: "ui:dashboard:checklist",
-        };
-      `(),
-      paragraphs(
-        "Store roles however you want (DB, JWT, API). The framework only needs an `Array<string>`."
+        "Tree-based evaluation means O(depth) complexity—fast even with thousands of permissions.",
+        "Explicit permission tokens make it clear what each UI element requires.",
+        "Hierarchical structure matches how products are organized (pages → sections → controls).",
+        "Negation rules let you grant broad access and surgically remove specific features.",
+        "Simple string-based tokens work with any backend—just pass an array of strings.",
+        "Admin dashboards can manage permissions without developer intervention."
       ),
     ],
   },
@@ -227,7 +89,11 @@ export const philosophySections: DocSection[] = [
         ui:billing
         !ui:billing:refund
       `("Example tokens"),
-      bullets("Dashboard: on", "Billing: on", "Refund: off"),
+      bullets(
+        "`ui:dashboard` grants access to all dashboard features (reports, analytics, widgets, etc.).",
+        "`ui:billing` grants access to all billing features.",
+        "`!ui:billing:refund` denies the refund feature specifically, while keeping other billing features accessible."
+      ),
       paragraphs(
         "This evolves naturally into RBAC as a feature management system: feature gating, audience control, gradual rollouts, permissions, and admin overrides."
       ),
@@ -299,12 +165,12 @@ export const philosophySections: DocSection[] = [
         "Use permission tokens as the contract between product intent (what a user can see and do) and implementation (what the UI shows)."
       ),
       code`
-        namespace:resource[:segment...][#action]
+        namespace:resource[:segment...][:action]
 
         ui:dashboard
         ui:billing:refunds
-        api:invoice#export
-        data:customer:ssn#read
+        ui:invoice:toolbar:export
+        ui:settings:profile:edit
       `("Token grammar"),
       bullets(
         "Use the `ui` namespace for UI visibility and feature access.",
@@ -327,57 +193,6 @@ export const philosophySections: DocSection[] = [
     ],
   },
   {
-    title: "Deterministic Matching",
-    blocks: [
-      bullets(
-        "Build separate allow and deny sets and evaluate deterministically.",
-        "Choose the best match using: exact match → single wildcard → deep wildcard (if enabled).",
-        "Let specificity outrank generic matches for predictable outcomes.",
-        "Let deny override allow for safety under conflict.",
-        "Provide boolean helpers such as `allOf` `anyOf` and `not` for clarity."
-      ),
-    ],
-  },
-  {
-    title: "Effective Permission Set (EPS)",
-    blocks: [
-      paragraphs(
-        "EPS is the signed, compact snapshot of permissions a subject has right now in a given context (tenant, environment, etc). The client can use it for visibility; the server must still enforce on every request."
-      ),
-      code`
-        {
-          "subject": "user_123",
-          "tenant": "acme",
-          "perm_version": 12,
-          "allows": ["ui:dashboard", "api:invoice#export"],
-          "denies": ["ui:billing:refunds"],
-          "issued_at": 1730000000,
-          "ttl": 900,
-          "sig": "..."
-        }
-      `("Example EPS shape"),
-      bullets(
-        "Transport EPS via signed session claims or a dedicated endpoint like `/me/permissions`.",
-        "Revalidate freshness using `perm_version`, ETags, and short TTL values.",
-        "Keep EPS small to avoid unnecessary payload weight."
-      ),
-    ],
-  },
-  {
-    title: "Central Registry & Rendering Contract",
-    blocks: [
-      paragraphs(
-        "The core developer experience goal: define permissions and documentation once in a central registry, and make every consumer (UI visibility, API guards, admin dashboards, docs, and generators) derive from it.",
-        "In this repo, the one-pager itself is registry-driven so you can add/edit/reorder content without touching UI components."
-      ),
-      bullets(
-        "Keep the registry as data (strings/arrays), not JSX, so editing stays fast and low-friction.",
-        "Treat the registry as the canonical catalog for tokens and descriptions.",
-        "Map registry entries directly to UI sections (no hand-wiring new sections)."
-      ),
-    ],
-  },
-  {
     title: "Admin / PM Dashboard Workflow",
     level: 2,
     blocks: [
@@ -388,7 +203,7 @@ export const philosophySections: DocSection[] = [
         ui:dashboard
         ui:billing
         !ui:billing:refund
-        api:invoice#export
+        ui:invoice:export
       `("How it looks in storage"),
       bullets(
         "Represent tokens as a catalog-driven tree (so the UI is generated, not hardcoded).",
@@ -437,86 +252,6 @@ export const philosophySections: DocSection[] = [
     ],
   },
   {
-    title: "Enum Generation",
-    blocks: [
-      paragraphs(
-        "To prevent duplication and drift, auto-generate enums/constants from the canonical catalog. This can be sourced from your registry or from the dashboard-managed catalog."
-      ),
-      code`
-        ui:dashboard
-        ui:dashboard:checklist
-        ui:billing
-
-        export enum Resources {
-          Dashboard = "ui:dashboard",
-          DashboardChecklist = "ui:dashboard:checklist",
-          Billing = "ui:billing",
-        }
-      `("Auto-generate enums from a catalog"),
-      bullets(
-        "Generate as part of CI so token changes are reviewed like code.",
-        "Fail builds on unknown namespaces, malformed tokens, or catalog mismatches."
-      ),
-    ],
-  },
-  {
-    title: "Strategic Takeaway",
-    blocks: [
-      paragraphs(
-        "This is not just a frontend RBAC library. It becomes an engine layer for access control, feature flags, permission management, no-code access configuration, and product experimentation."
-      ),
-      bullets(
-        "Tree-based matching, wildcards, and negation make the language expressive.",
-        "Hooks and guards make it ergonomic in React apps.",
-        "Admin dashboard management makes access self-serve without deployments.",
-        "Enum DX makes it safe and scalable for large teams."
-      ),
-    ],
-  },
-  {
-    title: "UI Rendering",
-    blocks: [
-      bullets(
-        "Build menus from `ui:*` tokens and prune with denies for coherence.",
-        'Gate routes with `ui:*` tokens and show a gentle "not available" state for deep links.',
-        "Buttons, tabs, and rows should each have a clear token.",
-        "Keep checks close to the elements they guard (buttons, tabs, rows).",
-        "Do not fetch privileged data for hidden sections; require matching `api:*`/`data:*` tokens for access.",
-        "Prefer explainable states and brief reasons when elements are hidden or disabled."
-      ),
-    ],
-  },
-  {
-    title: "API Enforcement",
-    blocks: [
-      bullets(
-        "Always enforce `api:*` permissions on the server; UI gates are not security.",
-        "Mirror UI and API tokens where it aids mental mapping (e.g. `ui:invoice:toolbar:export` with `api:invoice#export`).",
-        "Avoid leaking restricted information via counts, previews, filenames, and metadata.",
-        "Return clear, consistent errors for denied server actions."
-      ),
-    ],
-  },
-  {
-    title: "Multi-Tenant Context",
-    blocks: [
-      bullets(
-        "Include tenant context in EPS for multi-tenant products.",
-        "Switching tenants refetches EPS; avoid stale grants.",
-        "Roles may differ per tenant; prefer per-tenant assignments."
-      ),
-    ],
-  },
-  {
-    title: "Deny Semantics",
-    blocks: [
-      bullets(
-        "Treat deny as removal of a node and its descendants unless a more specific allow exists.",
-        "Reserve deep wildcards and broad denies for administrative bundles and audits."
-      ),
-    ],
-  },
-  {
     title: "Catalog, Linting & Conventions",
     level: 2,
     blocks: [
@@ -535,55 +270,15 @@ export const philosophySections: DocSection[] = [
     title: "Strategic Takeaway",
     blocks: [
       paragraphs(
-        "Keep the package's public surface small and stable. In consumer apps, isolate token definitions and EPS wiring in one place so the UI only consumes `hasAccess(token)`-style checks."
+        "This is not just a frontend RBAC library. It becomes an engine layer for access control, feature flags, permission management, no-code access configuration, and product experimentation."
       ),
-      code`
-        .
-        ├─ app/
-        │  ├─ layout.tsx
-        │  ├─ page.tsx
-        │  ├─ (admin)/permissions/page.tsx
-        │  └─ (app)/billing/page.tsx
-        ├─ lib/
-        │  ├─ permissions/
-        │  │  ├─ tokens.ts            # optional typed tokens/enums
-        │  │  └─ catalog.ts           # your canonical token catalog
-        │  ├─ eps/
-        │  │  ├─ get-eps.ts           # fetch/mint EPS (client/server)
-        │  │  └─ has-access.ts        # matcher helpers
-        │  └─ rbac/
-        │     ├─ provider.tsx         # React provider for EPS
-        │     └─ guards.tsx           # UI guard components (optional)
-        └─ server/
-           ├─ auth/
-           └─ permissions/
-              ├─ mint-eps.ts          # mint/sign EPS
-              └─ enforce-api.ts       # server-side enforcement
-      `("Consumer integration"),
-      code`
-        .
-        ├─ src/
-        │  ├─ index.ts
-        │  ├─ catalog/
-        │  │  ├─ types.ts              # token + catalog types
-        │  │  ├─ validate.ts           # lint/validation for tokens
-        │  │  └─ generate.ts           # enum/constants generator
-        │  ├─ eps/
-        │  │  ├─ types.ts              # EPS types
-        │  │  ├─ sign.ts               # signing helpers
-        │  │  └─ verify.ts              # verification helpers
-        │  ├─ match/
-        │  │  ├─ matcher.ts            # deterministic allow/deny matcher
-        │  │  └─ trie.ts               # optional trie index
-        │  ├─ react/
-        │  │  ├─ provider.tsx          # EPS provider
-        │  │  ├─ hooks.ts              # useHasAccess(), etc.
-        │  │  └─ components.tsx        # <Can/>, <Gate/>, etc.
-        │  └─ admin/
-        │     ├─ tree.ts               # token tree builder for dashboards
-        │     └─ diff.ts               # diffs for audits/reviews
-        └─ README.md
-      `("Package layout"),
+      bullets(
+        "Tree-based matching, wildcards, and negation make the language expressive.",
+        "Framework-agnostic design means it works with any frontend stack.",
+        "Admin dashboard management makes access self-serve without deployments.",
+        "Type-safe tokens make it safe and scalable for large teams.",
+        "Simple string-based API means easy integration with any backend system."
+      ),
     ],
   },
 ];
