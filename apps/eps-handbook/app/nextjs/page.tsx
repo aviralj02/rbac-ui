@@ -48,10 +48,10 @@ export default async function NextjsPage() {
           </div>
 
           <div className="mt-16 py-8 border-t border-border">
-            <p className="text-sm leading-7 text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-4">
               <a
-                href="https://github.com/SanyamPunia/eps-guide"
-                className="underline hover:text-foreground transition-colors inline-flex items-center gap-0.5"
+                href="https://github.com/aviralj02/rbac-ui"
+                className="inline-flex items-center gap-1.5 text-sm leading-7 text-muted-foreground underline hover:text-foreground transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -72,7 +72,40 @@ export default async function NextjsPage() {
                   <path d="M7 17 17 7" />
                 </svg>
               </a>
-            </p>
+              <span className="text-sm text-muted-foreground">/</span>
+              <a
+                href="https://github.com/aviralj02/rbac-ui/tree/main/packages/react"
+                className="group inline-flex items-center gap-1.5 text-sm leading-7 text-muted-foreground underline hover:text-[#CB3837] transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg 
+                  viewBox="0 0 2500 2500" 
+                  width="14"
+                  height="14" 
+                  className="inline"
+                >
+                  <path fill="#c00" d="M0 0h2500v2500H0z"/>
+                  <path fill="#fff" d="M1241.5 268.5h-973v1962.9h972.9V763.5h495v1467.9h495V268.5z"/>
+                </svg>
+                View on npm
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="inline"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>

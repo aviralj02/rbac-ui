@@ -52,7 +52,7 @@ export const philosophySections: DocSection[] = [
     ],
   },
   {
-    title: "Introduction",
+    title: "Core Principles",
     blocks: [
       bullets(
         "Treat the server as the source of truth for authorization and the client as a guide for visibility.",
