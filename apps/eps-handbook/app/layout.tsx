@@ -8,13 +8,39 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "EPS Guide",
+  metadataBase: new URL("https://www.rbacui.com"),
+  title: {
+    default: "rbac-ui",
+    template: "%s | rbac-ui",
+  },
   description:
-    "A focused practical language and standard for rendering interfaces from permissions with deterministic rules small surface area and strong ergonomics",
+    "Role-driven UI & EPS framework: deterministic, tree-based access control for modern frontend apps.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "EPS Guide",
+    title: "rbac-ui",
     description:
-      "A focused practical language and standard for rendering interfaces from permissions with deterministic rules small surface area and strong ergonomics",
+      "Role-driven UI & EPS framework: deterministic, tree-based access control for modern frontend apps.",
+    url: "/",
+    siteName: "rbac-ui",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "rbac-ui — Role-Driven UI & EPS Framework",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "rbac-ui",
+    description:
+      "Role-driven UI & EPS framework: deterministic, tree-based access control for modern frontend apps.",
+    images: ["/opengraph-image"],
   },
 };
 
