@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "rbac-ui — Role-Driven UI & EPS Framework",
@@ -40,7 +40,14 @@ export const metadata: Metadata = {
     title: "rbac-ui",
     description:
       "Role-driven UI & EPS framework: deterministic, tree-based access control for modern frontend apps.",
-    images: ["/opengraph-image"],
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "rbac-ui — Role-Driven UI & EPS Framework",
+      },
+    ],
   },
 };
 
