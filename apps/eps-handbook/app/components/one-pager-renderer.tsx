@@ -152,10 +152,16 @@ export function OnePagerRenderer({ sections }: { sections: DocSection[] }) {
                           {block.title}
                         </p>
                       ) : null}
-                      <pre className="m-0 overflow-x-auto rounded-sm border border-zinc-200 border-dashed bg-zinc-50 px-4 py-3">
+                      <div className="relative">
+                        <pre className="m-0 overflow-x-auto rounded-sm border border-zinc-200 border-dashed bg-zinc-50 px-4 py-3">
+                          <code
+                            className="block font-mono text-xs leading-5 text-foreground whitespace-pre"
+                            dangerouslySetInnerHTML={{ __html: html }}
+                          />
+                        </pre>
                         <motion.button
                           type="button"
-                          className="cursor-pointer sticky float-right -mr-2 -mt-2 inline-flex size-7 items-center justify-center rounded-sm border border-border bg-zinc-50 text-muted-foreground hover:text-foreground"
+                          className="absolute top-2 right-2 z-10 cursor-pointer inline-flex size-7 items-center justify-center rounded-sm border border-border bg-zinc-50 text-muted-foreground hover:text-foreground shadow-sm"
                           aria-label={isCopied ? "Copied" : "Copy code"}
                           whileTap={{ scale: 0.97 }}
                           transition={{
@@ -198,11 +204,7 @@ export function OnePagerRenderer({ sections }: { sections: DocSection[] }) {
                             )}
                           </AnimatePresence>
                         </motion.button>
-                        <code
-                          className="block font-mono text-xs leading-5 text-foreground whitespace-pre"
-                          dangerouslySetInnerHTML={{ __html: html }}
-                        />
-                      </pre>
+                      </div>
                     </div>
                   );
                 }
