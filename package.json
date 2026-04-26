@@ -1,5 +1,5 @@
 {
-  "name": "rbac-framework",
+  "name": "rbac-ui",
   "private": true,
   "scripts": {
     "build": "turbo run build",
