@@ -74,19 +74,22 @@ export default async function ReactPage() {
               </a>
               <span className="text-sm text-muted-foreground">/</span>
               <a
-                href="https://github.com/aviralj02/rbac-ui/tree/main/packages/react"
+                href="https://www.npmjs.com/package/@rbac-ui/react"
                 className="group inline-flex items-center gap-1.5 text-sm leading-7 text-muted-foreground underline hover:text-[#CB3837] transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <svg 
-                  viewBox="0 0 2500 2500" 
+                <svg
+                  viewBox="0 0 2500 2500"
                   width="14"
-                  height="14" 
+                  height="14"
                   className="inline"
                 >
-                  <path fill="#c00" d="M0 0h2500v2500H0z"/>
-                  <path fill="#fff" d="M1241.5 268.5h-973v1962.9h972.9V763.5h495v1467.9h495V268.5z"/>
+                  <path fill="#c00" d="M0 0h2500v2500H0z" />
+                  <path
+                    fill="#fff"
+                    d="M1241.5 268.5h-973v1962.9h972.9V763.5h495v1467.9h495V268.5z"
+                  />
                 </svg>
                 View on npm
                 <svg
