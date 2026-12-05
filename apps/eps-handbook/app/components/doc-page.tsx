@@ -9,6 +9,7 @@ const footerLinks = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/llms.txt", label: "llms.txt" },
 ];
 
 /** Shared layout for every handbook page: hero, document card and footer. */
