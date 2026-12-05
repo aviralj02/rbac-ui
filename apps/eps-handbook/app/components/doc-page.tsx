@@ -5,6 +5,12 @@ import { InstallPill } from "@/app/components/install-pill";
 import { Nav } from "@/app/components/nav";
 import { site } from "@/lib/site";
 
+const footerLinks = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+];
+
 /** Shared layout for every handbook page: hero, document card and footer. */
 export function DocPage({
   heading,
@@ -126,6 +132,20 @@ export function DocPage({
                 </svg>
               </a>
             </div>
+            <nav
+              aria-label="Project"
+              className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1"
+            >
+              {footerLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm leading-7 text-muted-foreground underline hover:text-foreground transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
       </div>

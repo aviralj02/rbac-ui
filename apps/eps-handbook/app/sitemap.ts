@@ -1,22 +1,12 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://www.rbacui.com";
+import { sitePages } from "@/lib/pages";
+import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return [
-    {
-      url: `${baseUrl}/`,
-      lastModified,
-    },
-    {
-      url: `${baseUrl}/react`,
-      lastModified,
-    },
-    {
-      url: `${baseUrl}/nextjs`,
-      lastModified,
-    },
-  ];
+  return sitePages.map((page) => ({
+    url: absoluteUrl(page.path),
+    lastModified,
+  }));
 }

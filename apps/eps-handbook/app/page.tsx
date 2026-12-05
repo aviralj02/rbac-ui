@@ -1,6 +1,9 @@
 import { philosophySections } from "@/lib/content/philosophy";
 import { DocPage } from "@/app/components/doc-page";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
+
+export const metadata = pageMetadata("/");
 
 export default async function Home() {
   return (

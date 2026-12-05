@@ -1,5 +1,8 @@
 import { nextjsSections } from "@/lib/content/nextjs";
 import { DocPage } from "@/app/components/doc-page";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata("/nextjs");
 
 export default async function NextjsPage() {
   return (
