@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactIcon } from "@/app/components/ui/icons/react";
 import { NextjsIcon } from "@/app/components/ui/icons/nextjs";
+import { RbacUiMark } from "@/app/components/ui/icons/rbac-ui";
 
 export function Nav() {
   const pathname = usePathname();
@@ -14,12 +15,13 @@ export function Nav() {
         <div className="flex items-center gap-4 h-14">
           <Link
             href="/"
-            className={`text-sm font-medium transition-colors ${
+            className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
               pathname === "/"
                 ? "text-sky-600"
                 : "text-foreground hover:text-sky-600"
             }`}
           >
+            <RbacUiMark className="size-5" />
             Home
           </Link>
           <span className="text-sm text-muted-foreground">/</span>

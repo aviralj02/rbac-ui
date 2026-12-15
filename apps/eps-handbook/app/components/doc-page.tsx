@@ -3,6 +3,7 @@ import type { DocSection } from "@/lib/content/types";
 import { OnePagerRenderer } from "@/app/components/one-pager-renderer";
 import { InstallPill } from "@/app/components/install-pill";
 import { Nav } from "@/app/components/nav";
+import { RbacUiMark } from "@/app/components/ui/icons/rbac-ui";
 import { site } from "@/lib/site";
 
 const footerLinks = [
@@ -46,7 +47,10 @@ export function DocPage({
         <div className="mx-auto max-w-4xl md:px-8">
           <div className="flex flex-col items-center text-center">
             <div className="inline-flex flex-col items-center px-4 md:px-6 py-3 border border-dashed border-sky-300/60 bg-sky-400/10">
-              <h1 className="text-5xl md:text-7xl leading-none font-bold tracking-tight">
+              <h1 className="flex items-center gap-2 md:gap-3 text-5xl md:text-7xl leading-none font-bold tracking-tight">
+                {heading === site.name ? (
+                  <RbacUiMark className="size-[1em] shrink-0" />
+                ) : null}
                 <span className="text-sky-600">{heading}</span>
               </h1>
               <p className="mt-3 inline-flex items-center rounded-sm border border-sky-200/60 bg-white/70 px-2 py-1 text-xs md:text-sm font-medium tracking-tight text-sky-700/90">
